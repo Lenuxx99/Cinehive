@@ -1,0 +1,12 @@
+.comments-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.comments-list::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 6px;
+}
+
+.comments-list::-webkit-scrollbar-thumb:hover {
+  background: goldenrod;
+}

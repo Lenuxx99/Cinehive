@@ -1,0 +1,49 @@
+---
+deployment:
+  tasks:
+    # Set the deployment path
+    - export DEPLOYPATH=/home/cineukih/public_html/
+    
+    # Check if out directory exists (should be committed to Git)
+    - ls -la out/ || echo "No out directory found - make sure to commit the build files!"
+    
+    # Clear the deployment directory (be careful!)
+    - /bin/find $DEPLOYPATH -maxdepth 1 -type f -delete 2>/dev/null || true
+    - /bin/find $DEPLOYPATH -maxdepth 1 -type d ! -path $DEPLOYPATH -exec rm -rf {} + 2>/dev/null || true
+    
+    # Copy all files from the 'out' directory to public_html
+    - /bin/cp -R out/* $DEPLOYPATH 2>/dev/null || echo "Copy failed - check if out/ directory exists"
+    
+    # Set proper permissions
+    - /bin/find $DEPLOYPATH -type f -exec chmod 644 {} \; 2>/dev/null || true
+    - /bin/find $DEPLOYPATH -type d -exec chmod 755 {} \; 2>/dev/null || true
+    
+    - echo "Deployment completed!"
+
+
+
+
+# ---
+# deployment:
+#   tasks:
+#     - export DEPLOYPATH=/home/cineukih/cinehive_website
+#     - echo "🚀 Deployment gestartet"
+
+#     # Code updaten
+#     - /bin/rm -rf $DEPLOYPATH/*
+#     - /bin/cp -R .next/* $DEPLOYPATH
+
+#     # In Projektordner wechseln
+#     - cd $DEPLOYPATH
+
+#     # Dependencies installieren
+#     - /bin/npm install --omit=dev
+
+
+#     # PM2 neu starten (falls Prozess schon läuft, ansonsten starten)
+#     - /bin/npx pm2 restart cinehive || /bin/npx pm2 start npm --name "cinehive" -- run start
+
+#     # Prozesse speichern (damit sie nach Server-Neustart wieder laufen)
+#     - /bin/npx pm2 save
+
+#     - echo "✅ Deployment completed!"

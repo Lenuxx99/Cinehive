@@ -1,0 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background: #111;
+  color: #ededed;
+  /* font-family: 'Cinzel', Arial, Helvetica, sans-serif; */
+  font-size: 0.9rem;
+}

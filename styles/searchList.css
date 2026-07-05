@@ -1,0 +1,213 @@
+.section-heading {
+  max-width: 1600px;
+  margin: 0 auto 14px;
+  color: #ddd;
+  font-size: clamp(1.1rem, 1.3vw, 1.5rem);
+  font-weight: 400;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.3px;
+  margin-bottom: 1.5rem;
+  padding-bottom: 4px;
+}
+
+
+.section-heading::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: goldenrod;
+  margin-top: 6px;
+}
+
+.gallery-grid {
+  max-width: 1600px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  /* etwas mehr Abstand, passt besser zu größeren Cards */
+}
+
+/* --- Item --- */
+.gallery-item {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  z-index: 1 !important;
+}
+
+/* Poster + Overlay */
+.poster-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.poster-img {
+
+  width: 100%;
+  height: 300px;
+  transition: transform 0.3s ease;
+}
+
+.poster-wrapper:hover .poster-img {
+  transform: scale(1.05);
+}
+
+/* Overlay nur auf Poster */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0.2rem;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.poster-wrapper:hover .overlay {
+  opacity: 1;
+}
+
+/* Play Icon */
+.play-icon {
+  font-size: 3rem;
+  color: #ffcc33;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.overlay .info {
+  color: #fff;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  max-width: 250px;
+}
+
+.overlay .info h3 {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 0.3rem;
+}
+
+.info .meta {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: #eee;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 0.8rem;
+}
+
+.genre {
+  background-color: #2d2d2d;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+
+.genre:hover {
+  background-color: darkgoldenrod;
+  cursor: default;
+}
+
+.overlay .overview {
+  font-size: 0.8rem;
+  color: #ccc;
+  margin-bottom: 0.8rem;
+  max-height: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* --- Untere Infos unter dem Bild --- */
+.gallery-item .sm\:block {
+  margin-top: 0.5rem;
+}
+
+.gallery-item span {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.gallery-item .flex {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+}
+
+.pages {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+
+.pages div {
+  background: #222;
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.pages div:hover {
+  background: rgb(143, 141, 136);
+  color: #111;
+  transform: translateY(-2px);
+}
+
+.pages div.active {
+  background: goldenrod;
+  color: #111;
+  font-weight: 600;
+  transform: translateY(-2px);
+}
+
+/* -------------------- Breakpoints -------------------- */
+@media (max-width: 768px) {
+  .overlay {
+    display: none;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+
+  .poster-img {
+    height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: clamp(1.4rem, 6vw, 1.9rem);
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .mini-card,
+  .gallery-item img,
+  .btn-ghost,
+  .search_box_link {
+    transition: none;
+  }
+}

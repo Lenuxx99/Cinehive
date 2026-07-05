@@ -1,0 +1,190 @@
+.movie-info {
+  position: relative;
+  color: #eee; 
+  font-family: "Inter", "Roboto", sans-serif; 
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 4rem;
+  background-size: cover;
+  background-position: center;
+  width: 100%;
+  top: 80px;
+}
+
+.movie-info .mi-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 1;          
+  pointer-events: none; 
+}
+
+
+.movie-info .mi-hero-fade {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 140px;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0) 0%,
+    rgba(17,17,17,0.85) 70%,
+    #111 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+.movie-info .mi-hero-fade1 {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 140px;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0) 0%,
+    rgba(17,17,17,0.85) 70%,
+    #111 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+.movie-info .mi-hero-fade2 {
+  position: absolute;
+  left: 0; bottom: 0; top: 0;
+  width: 180px;
+  background: linear-gradient(
+    to right,
+    rgba(0,0,0,0) 0%,
+    rgba(17,17,17,0.85) 70%,
+    #111 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+.movie-info .mi-hero-fade2 {
+  position: absolute;
+  left: 0; bottom: 0; top: 0;
+  width: 180px;
+  background: linear-gradient(
+    to left,
+    rgba(0,0,0,0) 0%,
+    rgba(17,17,17,0.85) 70%,
+    #111 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+.movie-info .mi-hero-fade3 {
+  position: absolute;
+  bottom: 0; right: 0; top: 0;
+  width: 180px;
+  background: linear-gradient(
+    to right,
+    rgba(0,0,0,0) 0%,
+    rgba(17,17,17,0.85) 70%,
+    #111 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+.movie-info .content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  max-width: 1600px;
+  margin: auto;
+  z-index: 3;
+}
+
+@media (min-width: 768px) {
+  .movie-info .content {
+    flex-direction: row;
+  }
+}
+
+.movie-info .poster {
+  width: 250px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+}
+
+.movie-info .details {
+  flex: 1;
+}
+
+.movie-info .title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff; 
+  margin-bottom: 0.5rem;
+}
+
+.movie-info .tagline {
+  font-style: italic;
+  color: #bbb; 
+  margin-bottom: 1rem;
+}
+
+.movie-info .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.95rem;
+  color: #aaa; 
+  margin-bottom: 1rem;
+}
+
+.movie-info .meta span {
+  display: flex;
+  align-items: center;
+}
+
+.movie-info .meta .score {
+  color: #ffcc33; 
+  font-weight: bold;
+}
+
+.movie-info .overview {
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+  color: #ddd; 
+}
+
+.movie-info .production h2 {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+.movie-info .companies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.movie-info .company {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #bbb;
+}
+
+.movie-info .company-logo {
+  height: 24px;
+}
+
+.movie-info .homepage-btn {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  background: #ffcc33; /* gelb wie Score */
+  color: #111;
+  font-weight: 600;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.movie-info .homepage-btn:hover {
+  background: #ffd84d;
+}
