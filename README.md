@@ -1,36 +1,266 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CineHive
+
+CineHive is a full-stack movie and TV series discovery platform built with **Next.js**, **React**, **TypeScript**, and **PostgreSQL**.
+
+The application uses the **TMDB API** to retrieve movie and TV show information and integrates **VidSrc** for video playback through an iframe.
+
+Users can browse trending movies and TV series, search for content, view detailed information, manage favorites, write comments, and securely access protected features using JWT-based authentication with HTTP-only cookies and Next.js Middleware for protected API routes.
+
+---
+
+## Features
+
+- User authentication with JWT
+- Protected API routes using Next.js Middleware
+- Browse trending movies and TV series
+- Search movies and TV shows
+- View detailed movie and TV series information
+- Add and remove favorites
+- Recently viewed movies and TV shows
+- Comment system
+- Video playback using VidSrc iframe integration
+- Movie and TV data provided by the TMDB API
+- Responsive user interface
+- PostgreSQL database integration
+- REST API built with Next.js Route Handlers
+
+---
+
+## Technologies
+
+- Next.js
+- React
+- TypeScript
+- Node.js
+- PostgreSQL
+- Tailwind CSS
+- JWT Authentication
+- Next.js Middleware
+- TMDB API
+- VidSrc
+
+---
+
+## Project Structure
+
+```text
+app/            Next.js App Router pages and API routes
+components/     Reusable React components
+hooks/          Custom React hooks
+lib/            Authentication and database utilities
+models/         Database models
+repositories/   Database repositories
+public/         Static assets
+styles/         Global styles
+```
+
+---
+
+## Requirements
+
+Before running the project, make sure the following tools are installed:
+
+- Node.js
+- npm
+- PostgreSQL
+- psql command line tool
+
+Check PostgreSQL installation:
+
+```bash
+psql --version
+```
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Lenuxx99/Cinehive.git
+cd Cinehive
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+---
+
+## Database Setup
+
+### 1. Start PostgreSQL
+
+Make sure the PostgreSQL server is running.
+
+On Linux:
+
+```bash
+sudo systemctl status postgresql
+```
+
+On Windows, PostgreSQL usually runs as a service after installation.
+
+---
+
+### 2. Connect to PostgreSQL
+
+```bash
+psql -U postgres
+```
+
+If needed, enter the password you created during PostgreSQL installation.
+
+---
+
+### 3. Create the database
+
+Inside the `psql` terminal:
+
+```sql
+CREATE DATABASE cinehive;
+```
+
+Then exit `psql`:
+
+```sql
+\q
+```
+
+---
+
+### 4. Import the database schema
+
+The project includes a SQL schema file:
+
+```text
+cinehive_schema.sql
+```
+
+Import it into the database:
+
+```bash
+psql -U postgres -d cinehive < cinehive_schema.sql
+```
+
+This command executes the SQL file and creates the required tables and database structure.
+
+---
+
+### 5. Optional: Check tables
+
+Connect to the database:
+
+```bash
+psql -U postgres -d cinehive
+```
+
+Show all tables:
+
+```sql
+\dt
+```
+
+Exit:
+
+```sql
+\q
+```
+
+---
+
+## Environment Variables
+
+Create a `.env.local` file in the project root:
+
+```env
+DATABASE_HOST=localhost
+DATABASE_PORT=5432
+DATABASE_USER=postgres
+DATABASE_PASSWORD=your_postgres_password
+DATABASE_NAME=cinehive
+
+JWT_SECRET=your_long_secret_key
+
+TMDB_API_KEY=your_tmdb_api_key
+```
+
+---
+
+## Start the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the application in your browser:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Useful PostgreSQL Commands
 
-To learn more about Next.js, take a look at the following resources:
+Connect to PostgreSQL:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+psql -U postgres
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Connect directly to the project database:
 
-## Deploy on Vercel
+```bash
+psql -U postgres -d cinehive
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+List all databases:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```sql
+\l
+```
+
+List all tables:
+
+```sql
+\dt
+```
+
+Show table structure:
+
+```sql
+\d table_name
+```
+
+Exit psql:
+
+```sql
+\q
+```
+
+---
+
+## Database Backup and Restore
+
+Create a database dump:
+
+```bash
+pg_dump -cC --inserts -U postgres cinehive > cinehive_schema.sql
+```
+
+Restore the database from the SQL file:
+
+```bash
+psql -U postgres -d cinehive < cinehive_schema.sql
+```
+
+---
+
+
+## License
+
+This project was developed for educational and portfolio purposes.
